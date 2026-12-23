@@ -4,9 +4,7 @@ import Home from './pages/Home.jsx';
 import DeckPage from './pages/DeckPage.jsx';
 import Dictionary from './pages/Dictionary.jsx';
 import Review from './pages/Review.jsx';
-import TestPage from './pages/TestPage.jsx';
-import Teacher from './pages/Teacher.jsx';
-import { ChibiImage } from './components/Art.jsx';
+import { ChibiImage, Decor } from './components/Art.jsx';
 
 const NAV = [
   ['/', 'Trang chủ'],
@@ -15,8 +13,6 @@ const NAV = [
   ['/bo-the/mot-tu-nhieu-nghia', 'Một từ, nhiều nghĩa'],
   ['/tu-dien-cua-em', 'Từ điển của em'],
   ['/on-tap', 'Ôn tập'],
-  ['/kiem-tra', 'Kiểm tra'],
-  ['/giao-vien', 'Giáo viên'],
 ];
 
 export default function App() {
@@ -47,14 +43,13 @@ export default function App() {
           </nav>
         </header>
       )}
+      {!presenting && <Decor />}
       <main className="main">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/bo-the/:slug" element={<DeckPage />} />
           <Route path="/tu-dien-cua-em" element={<Dictionary />} />
           <Route path="/on-tap" element={<Review />} />
-          <Route path="/kiem-tra" element={<TestPage />} />
-          <Route path="/giao-vien" element={<Teacher />} />
           <Route
             path="*"
             element={

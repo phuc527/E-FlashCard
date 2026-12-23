@@ -4,6 +4,8 @@ export const INTERVAL_DAYS = [0, 1, 3, 7, 14, 30]; // index = box after answerin
 const KEY = 'efc-review-v1';
 
 export function nextState(prev, remembered, now = Date.now()) {
+  // Học lại thẻ chưa đến hạn thì không lên hộp (chặn học dồn nhảy thẳng lên hộp 5).
+  if (remembered && prev && prev.due > now) return { ...prev, seen: (prev.seen || 0) + 1 };
   const box = remembered ? Math.min((prev?.box || 0) + 1, 5) : 1;
   const days = remembered ? INTERVAL_DAYS[box] : 0;
   return { box, due: now + days * DAY, seen: (prev?.seen || 0) + 1 };

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { DICTIONARY_DECK, SAMPLE_CARD } from '../data/decks.js';
+import { DICTIONARY_DECK, SAMPLE_CARD, shuffle } from '../data/decks.js';
 import { ChibiImage } from '../components/Art.jsx';
 import DrawPad from '../components/DrawPad.jsx';
 import { DeckInfo } from './DeckPage.jsx';
@@ -37,7 +37,7 @@ const blobToDataUrl = (b) =>
     fr.readAsDataURL(b);
   });
 
-function DictCard({ card, imgSrc, status }) {
+function DictCard({ card, imgSrc }) {
   const [flipped, setFlipped] = useState(false);
   return (
     <button
@@ -55,7 +55,6 @@ function DictCard({ card, imgSrc, status }) {
           <div className="no-img">🖍</div>
         )}
         <p className="word-big">{card.word}</p>
-        {status && <span className="badge">{status}</span>}
       </div>
       <div className="face back">
         <p>
@@ -86,10 +85,11 @@ export default function Dictionary() {
   const [mode, setMode] = useState('draw');
   const [drawn, setDrawn] = useState(false);
   const [file, setFile] = useState(null);
+  const [fileKey, setFileKey] = useState(0);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
   const [shelf, setShelf] = useState({ loading: true, cards: [], error: '' });
-  const [mine, setMine] = useState(loadMine);
+  const [mine, setMine] = useState(() => shuffle(loadMine())); // xáo khi mở trang; thẻ mới gửi đứng đầu
   const [classFilter, setClassFilter] = useState('');
   const canvasRef = useRef(null);
 
@@ -100,7 +100,7 @@ export default function Dictionary() {
       .select('id, word, meaning, sentence, related, image_path, author, class_name, created_at')
       .order('created_at', { ascending: false })
       .limit(200);
-    setShelf({ loading: false, cards: data || [], error: explain(error) });
+    setShelf({ loading: false, cards: shuffle(data || []), error: explain(error) });
   };
 
   useEffect(() => {
@@ -123,7 +123,7 @@ export default function Dictionary() {
         image_path = `${id}.${blob.type === 'image/webp' ? 'webp' : 'jpg'}`;
         const up = await supabase.storage.from(BUCKET).upload(image_path, blob, { contentType: blob.type });
         if (up.error) throw up.error;
-        thumb = await blobToDataUrl(await shrink(blob instanceof Blob ? blob : source, 200));
+        thumb = await blobToDataUrl(await shrink(blob, 200));
       }
       const row = {
         id,
@@ -143,8 +143,10 @@ export default function Dictionary() {
       setMine(next);
       setForm({ ...EMPTY, author: form.author, class_name: form.class_name });
       setFile(null);
+      setFileKey((k) => k + 1);
+      setShelf((s) => ({ ...s, cards: [row, ...s.cards] }));
       if (mode === 'draw') setMode('none');
-      setMsg({ ok: true, text: 'Đã gửi thẻ! Thẻ sẽ hiện trong Tủ thẻ của lớp sau khi thầy cô duyệt.' });
+      setMsg({ ok: true, text: 'Đã gửi thẻ! Thẻ của em đã có trong Tủ thẻ của lớp.' });
     } catch (err) {
       setMsg({ ok: false, text: explain(err) });
     } finally {
@@ -152,7 +154,6 @@ export default function Dictionary() {
     }
   };
 
-  const approvedIds = new Set(shelf.cards.map((c) => c.id));
   const shown = shelf.cards.filter(
     (c) => !classFilter || (c.class_name || '').toLowerCase().includes(classFilter.toLowerCase()),
   );
@@ -187,7 +188,7 @@ export default function Dictionary() {
             </div>
             {mode === 'draw' && <DrawPad canvasRef={canvasRef} onDraw={setDrawn} />}
             {mode === 'upload' && (
-              <input type="file" accept="image/*" onChange={(e) => setFile(e.target.files[0] || null)} />
+              <input key={fileKey} type="file" accept="image/*" onChange={(e) => setFile(e.target.files[0] || null)} />
             )}
           </fieldset>
 
@@ -245,12 +246,7 @@ export default function Dictionary() {
           <h2 className="section-title">Thẻ của em</h2>
           <div className="dict-grid">
             {mine.map((c) => (
-              <DictCard
-                key={c.id}
-                card={c}
-                imgSrc={approvedIds.has(c.id) ? imageUrl(c.image_path) : c.thumb}
-                status={approvedIds.has(c.id) ? 'Đã duyệt' : 'Chờ duyệt'}
-              />
+              <DictCard key={c.id} card={c} imgSrc={c.thumb || imageUrl(c.image_path)} />
             ))}
           </div>
         </>
@@ -276,7 +272,7 @@ export default function Dictionary() {
           </button>
         </p>
       ) : shown.length === 0 ? (
-        <p className="muted">Chưa có thẻ nào được duyệt. Hãy là bạn đầu tiên gửi thẻ!</p>
+        <p className="muted">Tủ thẻ còn trống. Hãy là bạn đầu tiên gửi thẻ!</p>
       ) : (
         <div className="dict-grid">
           {shown.map((c) => (

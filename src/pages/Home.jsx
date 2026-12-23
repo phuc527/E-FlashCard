@@ -1,25 +1,43 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ALL_DECKS, DECKS } from '../data/decks.js';
+import { ALL_DECKS, DECKS, shuffle } from '../data/decks.js';
 import { ChibiImage } from '../components/Art.jsx';
-import { STEPS } from '../components/FlipCard.jsx';
 import { dueKeys, loadReview } from '../lib/review.js';
 
-const STEP_DETAIL = [
-  'Xem mặt trước, tự suy nghĩ và chọn đáp án.',
-  'Lật thẻ, kiểm tra dự đoán của mình.',
-  'Nêu lí do lựa chọn, trao đổi với bạn.',
-  'Đặt câu, nói hoặc viết đoạn có sử dụng từ.',
-  'Gặp lại thẻ ở các tiết sau, khoảng cách tăng dần.',
+const HERO_ART = [
+  'sach-tieng-viet',
+  'chu-cai',
+  'but-chi',
+  'la-cay',
+  'la-thu',
+  'ban-chan',
+  'chan-ban',
+  'khuon-mat',
+  'mat-trang',
+  'doi-mat',
+  'mat-kinh',
+  'ban-hoc',
+];
+
+// Dải "chủ điểm": mỗi chủ điểm một nhóm hình, xáo ngẫu nhiên.
+const TOPICS = [
+  { title: 'Thiên nhiên kì thú', color: 'green', art: ['nui', 'suoi', 'bien', 'rung', 'vuon-hoa', 'dong-lua'] },
+  { title: 'Từ đồng nghĩa', color: 'orange', art: ['khieng', 'vac', 'cong', 'doi', 'be', 'lua-chin'] },
+  { title: 'Từ đa nghĩa', color: 'pink', art: ['la-cay', 'la-thu', 'doi-mat', 'mat-kinh', 'chan-nui', 'qua-na'] },
+  { title: 'Từ điển của em', color: 'blue', art: ['quyen-vo', 'bang-chu', 'ban-hoc', 'hoc-hoi', 'but-chi', 'chu-cai'] },
 ];
 
 export default function Home() {
   const due = dueKeys(loadReview()).length;
+  const [hero] = useState(() => shuffle(HERO_ART).slice(0, 6));
+  const [decks] = useState(() => shuffle(ALL_DECKS));
+  const [topics] = useState(() => TOPICS.map((t) => ({ ...t, art: shuffle(t.art).slice(0, 4) })));
   return (
     <>
       <section className="hero">
         <div>
-          <p className="eyebrow">Tiếng Việt 5 · Luyện từ và câu</p>
-          <h1>Học từ ngữ bằng thẻ chibi</h1>
+          <p className="eyebrow">Môn Tiếng Việt lớp 5 · Luyện từ và câu</p>
+          <h1 className="hand">Cùng học từ ngữ tiếng Việt với thẻ chibi!</h1>
           <p className="lead">
             Bốn bộ e-flashcard giúp em hiểu nghĩa, hệ thống hoá và sử dụng từ: từ đồng nghĩa, từ đa nghĩa và cách dùng
             từ điển.
@@ -34,15 +52,15 @@ export default function Home() {
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
-          {['la-cay', 'la-thu', 'ban-chan', 'chan-ban', 'khuon-mat', 'mat-trang'].map((n) => (
+          {hero.map((n) => (
             <ChibiImage key={n} name={n} />
           ))}
         </div>
       </section>
 
-      <h2 className="section-title">Các bộ thẻ</h2>
+      <h2 className="section-title hand">Các bộ thẻ</h2>
       <div className="deck-grid">
-        {ALL_DECKS.map((d) => (
+        {decks.map((d) => (
           <Link key={d.slug} to={d.cards ? `/bo-the/${d.slug}` : `/${d.slug}`} className={`deck-card c-${d.color}`}>
             <ChibiImage name={d.cover} />
             <div>
@@ -57,16 +75,19 @@ export default function Home() {
         ))}
       </div>
 
-      <h2 className="section-title">Học với thẻ theo 5 bước</h2>
-      <ol className="five-steps">
-        {STEPS.map((s, i) => (
-          <li key={s}>
-            <span className="num">{i + 1}</span>
-            <b>{s}</b>
-            <p>{STEP_DETAIL[i]}</p>
-          </li>
+      <h2 className="section-title hand">Chủ điểm em sẽ gặp</h2>
+      <div className="topics">
+        {topics.map((t) => (
+          <section key={t.title} className={`topic c-${t.color}`}>
+            <h3>{t.title}</h3>
+            <div className="topic-art" aria-hidden="true">
+              {t.art.map((n) => (
+                <ChibiImage key={n} name={n} />
+              ))}
+            </div>
+          </section>
         ))}
-      </ol>
+      </div>
       <p className="note">
         Lớp ít thiết bị? Giáo viên bấm <b>Trình chiếu</b> trong mỗi bộ thẻ để chiếu cho cả lớp; học sinh trả lời bằng
         bảng con hoặc thẻ in.

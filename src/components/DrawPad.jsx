@@ -1,10 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 
-const COLORS = ['#5b3a24', '#e63946', '#ff8a3d', '#f2b705', '#4fa364', '#3b82c4', '#b07cf0', '#ff9fd0'];
+const COLORS = [
+  ['#5b3a24', 'Nâu'],
+  ['#e63946', 'Đỏ'],
+  ['#ff8a3d', 'Cam'],
+  ['#f2b705', 'Vàng'],
+  ['#4fa364', 'Xanh lá'],
+  ['#3b82c4', 'Xanh dương'],
+  ['#b07cf0', 'Tím'],
+  ['#ff9fd0', 'Hồng'],
+];
 
 // Bảng vẽ cho thẻ "Từ điển của em" (hình ảnh do học sinh vẽ). canvasRef dùng để xuất ảnh.
 export default function DrawPad({ canvasRef, onDraw }) {
-  const [color, setColor] = useState(COLORS[0]);
+  const [color, setColor] = useState(COLORS[0][0]);
   const [size, setSize] = useState(6);
   const last = useRef(null);
 
@@ -62,14 +71,14 @@ export default function DrawPad({ canvasRef, onDraw }) {
         aria-label="Bảng vẽ hình minh hoạ"
       />
       <div className="drawpad-tools">
-        {COLORS.map((c) => (
+        {COLORS.map(([c, name]) => (
           <button
             key={c}
             type="button"
             className={`swatch ${c === color ? 'is-on' : ''}`}
             style={{ background: c }}
             onClick={() => setColor(c)}
-            aria-label={`Màu ${c}`}
+            aria-label={`Màu ${name}`}
           />
         ))}
         <label className="size">

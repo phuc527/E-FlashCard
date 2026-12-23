@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
-import { cardKey, deckBySlug } from '../data/decks.js';
+import { cardKey, deckBySlug, shuffle } from '../data/decks.js';
 import FlipCard from '../components/FlipCard.jsx';
+import { ChibiImage } from '../components/Art.jsx';
 import { recordReview } from '../lib/review.js';
 
 export function DeckInfo({ deck }) {
@@ -29,17 +30,34 @@ export default function DeckPage() {
   const presenting = params.has('trinh-chieu');
   const [idx, setIdx] = useState(0);
   const [results, setResults] = useState({});
+  const [round, setRound] = useState(0);
+  // Mỗi lần mở bộ thẻ (hoặc học lại) thẻ được xáo thứ tự mới.
+  const cards = useMemo(() => (deck ? shuffle(deck.cards) : []), [deck, round]);
+  const strip = useMemo(
+    () => (deck ? shuffle([...new Set(deck.cards.flatMap((c) => [].concat(c.img || [])))]).slice(0, 6) : []),
+    [deck],
+  );
 
   useEffect(() => {
     setIdx(0);
     setResults({});
   }, [slug]);
 
+  // Thoát toàn màn hình bằng Esc của trình duyệt cũng tắt chế độ trình chiếu.
+  useEffect(() => {
+    const onFs = () => {
+      if (!document.fullscreenElement && new URLSearchParams(window.location.search).has('trinh-chieu'))
+        setParams({}, { replace: true });
+    };
+    document.addEventListener('fullscreenchange', onFs);
+    return () => document.removeEventListener('fullscreenchange', onFs);
+  }, [setParams]);
+
   useEffect(() => {
     if (!presenting || !deck) return undefined;
     const onKey = (e) => {
       if (e.target.closest('input, textarea')) return;
-      if (e.key === 'ArrowRight') setIdx((i) => Math.min(i + 1, deck.cards.length - 1));
+      if (e.key === 'ArrowRight') setIdx((i) => Math.min(i + 1, cards.length - 1));
       if (e.key === 'ArrowLeft') setIdx((i) => Math.max(i - 1, 0));
       if (e.key === 'Escape') stopPresenting();
     };
@@ -67,9 +85,9 @@ export default function DeckPage() {
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
 
-  const finished = idx >= deck.cards.length;
+  const finished = idx >= cards.length;
   const remembered = Object.values(results).filter(Boolean).length;
-  const card = deck.cards[idx];
+  const card = cards[idx];
 
   const done = (ok) => {
     recordReview(cardKey(deck, card), ok);
@@ -94,13 +112,20 @@ export default function DeckPage() {
           </button>
         )}
       </div>
+      {!presenting && (
+        <div className="art-strip" aria-hidden="true">
+          {strip.map((n) => (
+            <ChibiImage key={n} name={n} />
+          ))}
+        </div>
+      )}
       {!presenting && <DeckInfo deck={deck} />}
 
       {finished ? (
         <div className="done">
           <h2>Hoàn thành bộ thẻ! 🎉</h2>
           <p>
-            Em đã nhớ <b>{remembered}</b>/{deck.cards.length} thẻ. Những thẻ “cần ôn lại” sẽ xuất hiện trong mục Ôn tập.
+            Em đã nhớ <b>{remembered}</b>/{cards.length} thẻ. Những thẻ “cần ôn lại” sẽ xuất hiện trong mục Ôn tập.
           </p>
           <div className="row">
             <button
@@ -109,6 +134,7 @@ export default function DeckPage() {
               onClick={() => {
                 setIdx(0);
                 setResults({});
+                setRound((r) => r + 1);
               }}
             >
               Học lại từ đầu
@@ -124,12 +150,12 @@ export default function DeckPage() {
             className="progress"
             role="progressbar"
             aria-valuemin={1}
-            aria-valuemax={deck.cards.length}
+            aria-valuemax={cards.length}
             aria-valuenow={idx + 1}
           >
-            <span style={{ width: `${((idx + 1) / deck.cards.length) * 100}%` }} />
+            <span style={{ width: `${((idx + 1) / cards.length) * 100}%` }} />
             <b>
-              Thẻ {idx + 1}/{deck.cards.length}
+              Thẻ {idx + 1}/{cards.length}
             </b>
           </div>
           <FlipCard key={card.id} card={card} onDone={done} presenting={presenting} />

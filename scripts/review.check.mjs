@@ -5,10 +5,12 @@ import { nextState, dueKeys, recordReview, loadReview } from '../src/lib/review.
 const DAY = 86400000;
 let s = nextState(undefined, true, 0);
 assert.deepEqual([s.box, s.due], [1, 1 * DAY]);
-s = nextState(s, true, 0);
-assert.deepEqual([s.box, s.due], [2, 3 * DAY]);
-s = nextState(s, false, 0);
-assert.deepEqual([s.box, s.due], [1, 0]); // quên → về hộp 1, ôn ngay
+s = nextState(s, true, DAY); // đúng hạn
+assert.deepEqual([s.box, s.due], [2, 4 * DAY]);
+s = nextState(s, false, DAY);
+assert.deepEqual([s.box, s.due], [1, DAY]); // quên → về hộp 1, ôn ngay
+const early = nextState({ box: 2, due: 10 * DAY, seen: 1 }, true, 0);
+assert.deepEqual([early.box, early.due], [2, 10 * DAY]); // chưa đến hạn → giữ hộp
 let top = { box: 5 };
 assert.equal(nextState(top, true, 0).box, 5);
 

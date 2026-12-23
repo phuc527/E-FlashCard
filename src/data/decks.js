@@ -256,7 +256,7 @@ export const DECKS = [
     slug: 'mot-tu-nhieu-nghia',
     section: '3.2.3',
     title: 'Một từ, nhiều nghĩa',
-    color: 'purple',
+    color: 'pink',
     cover: 'la-cay',
     goal: 'Phân biệt nghĩa gốc, nghĩa chuyển và đặt câu với các nghĩa khác nhau của từ.',
     time: '8 – 10 phút',
@@ -432,6 +432,15 @@ export const SAMPLE_CARD = {
 };
 
 export const ALL_DECKS = [...DECKS, DICTIONARY_DECK];
+// Bản sao xáo trộn (Fisher–Yates): thẻ và hình hiện theo thứ tự ngẫu nhiên mỗi lần mở trang.
+export function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
 export const deckBySlug = (slug) => DECKS.find((d) => d.slug === slug);
 export const cardKey = (deck, card) => `${deck.slug}/${card.id}`;
 export const findCard = (key) => {

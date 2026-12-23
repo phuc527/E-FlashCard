@@ -1,3 +1,6 @@
+import { useState } from 'react';
+import { shuffle } from '../data/decks.js';
+
 // Minh hoạ chibi (SVG) cùng phong cách với bộ ảnh mẫu: viền nâu, nền blob pastel, vệt vàng lấp lánh.
 // Ảnh raster (webp) nằm trong public/chibi – thêm tên vào PHOTOS để dùng ảnh thay cho SVG.
 const PHOTOS = new Set(['la-cay', 'la-thu', 'ban-chan', 'chan-ban', 'khuon-mat', 'mat-trang', 'doi-mat', 'mat-kinh']);
@@ -595,7 +598,201 @@ const ART = {
       <Ground fill="#a6dd84" y={150} />
     </Frame>
   ),
+  'sach-tieng-viet': (
+    <Frame bg="#fff0de" label="Sách Tiếng Việt 5">
+      <path d="M44 40 L120 52 L196 40 L196 146 L120 158 L44 146Z" fill="#fff" {...S} />
+      <path d="M50 46 L116 56 L116 150 L50 140Z" fill="#ff8a3d" {...S} />
+      <path d="M124 56 L190 46 L190 140 L124 150Z" fill="#4fa364" {...S} />
+      <line x1="120" y1="52" x2="120" y2="158" stroke={INK} strokeWidth="3" />
+      <text
+        x="83"
+        y="86"
+        textAnchor="middle"
+        fontSize="15"
+        fontWeight="900"
+        fill="#fff"
+        fontFamily="Nunito, sans-serif"
+      >
+        Tiếng
+      </text>
+      <text
+        x="83"
+        y="106"
+        textAnchor="middle"
+        fontSize="15"
+        fontWeight="900"
+        fill="#fff"
+        fontFamily="Nunito, sans-serif"
+      >
+        Việt
+      </text>
+      <circle cx="157" cy="96" r="22" fill="#ffd54a" {...S} />
+      <text
+        x="157"
+        y="105"
+        textAnchor="middle"
+        fontSize="26"
+        fontWeight="900"
+        fill={INK}
+        fontFamily="Nunito, sans-serif"
+      >
+        5
+      </text>
+      <Face x={83} y={124} s={0.7} />
+    </Frame>
+  ),
+  'but-chi': (
+    <Frame bg="#fff7c9" label="Bút chì">
+      <g transform="rotate(-30 120 96)">
+        <rect x="58" y="78" width="110" height="36" rx="6" fill="#ffcf33" {...S} />
+        <rect x="58" y="78" width="22" height="36" rx="5" fill="#ff9fb0" {...S} />
+        <rect x="76" y="78" width="10" height="36" fill="#c9c9c9" {...S} />
+        <path d="M168 78 L200 96 L168 114Z" fill="#f7d58a" {...S} />
+        <path d="M190 90 L200 96 L190 102Z" fill={INK} />
+        <Face x={126} y={94} s={0.8} />
+      </g>
+      <path d="M40 150 Q70 136 100 150 T160 150" fill="none" stroke="#3b82c4" strokeWidth="4" strokeLinecap="round" />
+    </Frame>
+  ),
+  'quyen-vo': (
+    <Frame bg="#e7f1ff" label="Vở ô li viết chữ a ă â">
+      <rect x="56" y="30" width="128" height="128" rx="8" fill="#fff" {...S} />
+      {[54, 72, 90, 108, 126, 144].map((y) => (
+        <line key={y} x1="64" y1={y} x2="176" y2={y} stroke="#9cc3ea" strokeWidth="1.5" />
+      ))}
+      <line x1="80" y1="34" x2="80" y2="154" stroke="#ff9fb0" strokeWidth="2" />
+      <text
+        x="128"
+        y="104"
+        textAnchor="middle"
+        fontSize="34"
+        fontWeight="800"
+        fill="#3b82c4"
+        fontFamily="'Patrick Hand', Nunito, sans-serif"
+      >
+        a ă â
+      </text>
+      <text
+        x="128"
+        y="138"
+        textAnchor="middle"
+        fontSize="22"
+        fontWeight="800"
+        fill="#e8772e"
+        fontFamily="'Patrick Hand', Nunito, sans-serif"
+      >
+        đ ê ô
+      </text>
+    </Frame>
+  ),
+  'bang-chu': (
+    <Frame bg="#e9f6e4" label="Bảng con viết chữ">
+      <rect x="46" y="38" width="148" height="100" rx="10" fill="#c98b4e" {...S} />
+      <rect x="58" y="50" width="124" height="76" rx="4" fill="#2f6b4f" {...S} />
+      <text
+        x="120"
+        y="98"
+        textAnchor="middle"
+        fontSize="28"
+        fontWeight="800"
+        fill="#fff"
+        fontFamily="'Patrick Hand', Nunito, sans-serif"
+      >
+        Từ ngữ
+      </text>
+      <rect x="150" y="140" width="26" height="9" rx="3" fill="#fff" {...S} strokeWidth="2" />
+      <Kid x={44} y={112} s={0.55} girl hair="#3b2416" pants="#e85d75" />
+    </Frame>
+  ),
+  'chu-cai': (
+    <Frame bg="#ffe9f0" label="Các chữ cái tiếng Việt">
+      {[
+        ['Ă', 48, 52, '#ff8a3d', -8],
+        ['Â', 100, 44, '#4fa364', 6],
+        ['Đ', 152, 52, '#3b82c4', -4],
+        ['Ê', 70, 106, '#e63946', 8],
+        ['Ô', 122, 102, '#f2b705', -6],
+        ['Ư', 174, 108, '#ff6fa5', 5],
+      ].map(([ch, x, y, fill, r]) => (
+        <g key={ch} transform={`rotate(${r} ${x + 20} ${y + 20})`}>
+          <rect x={x} y={y} width="40" height="40" rx="8" fill={fill} {...S} />
+          <text
+            x={x + 20}
+            y={y + 30}
+            textAnchor="middle"
+            fontSize="26"
+            fontWeight="900"
+            fill="#fff"
+            fontFamily="Nunito, sans-serif"
+          >
+            {ch}
+          </text>
+        </g>
+      ))}
+    </Frame>
+  ),
+  'ban-hoc': (
+    <Frame bg="#fff1e6" label="Bạn nhỏ đọc sách">
+      <Kid x={120} y={58} s={1} hair="#3b2416" />
+      <path d="M78 104 L120 96 L162 104 L162 136 L120 128 L78 136Z" fill="#fff" {...S} />
+      <path
+        d="M84 108 L116 102 M84 116 L116 110 M124 102 L156 108 M124 110 L156 116"
+        stroke="#9cc3ea"
+        strokeWidth="2"
+      />
+      <line x1="120" y1="96" x2="120" y2="128" stroke={INK} strokeWidth="2.5" />
+      <Arm d="M100 80 L84 110" />
+      <Arm d="M140 80 L156 110" />
+      <Star x={44} y={52} r={9} fill="#ffcf33" />
+      <Star x={196} y={70} r={7} fill="#ff9fb0" />
+      <Star x={60} y={140} r={6} fill="#9cc3ea" />
+    </Frame>
+  ),
 };
+
+// Hình trang trí rải quanh lề trang (chỉ để trang trí, thứ tự và vị trí ngẫu nhiên mỗi lần mở).
+const DECOR_POOL = [
+  'chu-cai',
+  'but-chi',
+  'sach-tieng-viet',
+  'quyen-vo',
+  'bang-chu',
+  'ban-hoc',
+  'la-cay',
+  'mat-trang',
+  'nui',
+  'vuon-hoa',
+  'suoi',
+  'hoc-hoi',
+  'qua-na',
+  'thuyen',
+];
+
+export function Decor() {
+  const [items] = useState(() =>
+    shuffle(DECOR_POOL)
+      .slice(0, 8)
+      .map((name, i) => ({
+        name,
+        side: i % 2 ? 'right' : 'left',
+        top: 6 + Math.floor(i / 2) * 24 + Math.random() * 8,
+        tilt: Math.round(Math.random() * 20 - 10),
+      })),
+  );
+  return (
+    <div className="decor" aria-hidden="true">
+      {items.map((d) => (
+        <span
+          key={d.name}
+          className={`decor-item ${d.side}`}
+          style={{ top: `${d.top}%`, transform: `rotate(${d.tilt}deg)` }}
+        >
+          <ChibiImage name={d.name} />
+        </span>
+      ))}
+    </div>
+  );
+}
 
 export function ChibiImage({ name, alt = '', className = '' }) {
   if (!name) return null;

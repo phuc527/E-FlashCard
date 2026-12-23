@@ -1,11 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import FlipCard from '../components/FlipCard.jsx';
-import { findCard } from '../data/decks.js';
+import { findCard, shuffle } from '../data/decks.js';
 import { dueKeys, INTERVAL_DAYS, loadReview, recordReview } from '../lib/review.js';
 
 export default function Review() {
-  const [queue] = useState(() => dueKeys(loadReview()).filter(findCard));
+  const [queue] = useState(() => shuffle(dueKeys(loadReview()).filter(findCard)));
   const [i, setI] = useState(0);
   const state = loadReview();
   const total = Object.keys(state).length;
@@ -26,7 +26,7 @@ export default function Review() {
   const nextDue = Math.min(
     ...Object.values(state)
       .map((s) => s.due)
-      .filter((d) => d > Date.now()),
+      .filter((d) => d >= Date.now()),
   );
   const entry = queue[i] && findCard(queue[i]);
 

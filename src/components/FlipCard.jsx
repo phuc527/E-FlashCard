@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ChibiImage } from './Art.jsx';
 
-// 3.3 – năm bước sử dụng e-flashcard theo định hướng phát triển năng lực ngôn ngữ.
-export const STEPS = ['Quan sát & dự đoán', 'Lật thẻ & đối chiếu', 'Giải thích', 'Vận dụng', 'Ôn lại'];
-
 function Sentence({ text, filled }) {
   const [a, b] = text.split('___');
   return (
@@ -22,7 +19,6 @@ export default function FlipCard({ card, onDone, presenting = false }) {
   const [use, setUse] = useState('');
   const imgs = [].concat(card.img || []);
   const correct = picked === card.answer;
-  const step = !flipped ? 0 : use ? 3 : why ? 2 : 1;
 
   useEffect(() => {
     if (!presenting) return undefined;
@@ -41,14 +37,6 @@ export default function FlipCard({ card, onDone, presenting = false }) {
 
   return (
     <div className="flip-wrap">
-      <ol className="steps" aria-label="Các bước sử dụng thẻ">
-        {STEPS.map((s, i) => (
-          <li key={s} className={i === step ? 'is-current' : i < step ? 'is-done' : ''}>
-            <span>{i + 1}</span> {s}
-          </li>
-        ))}
-      </ol>
-
       <div className={`flip ${flipped ? 'is-flipped' : ''}`}>
         <section className="face front" aria-hidden={flipped}>
           {card.word && <p className="word-big">{card.word}</p>}
