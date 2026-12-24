@@ -32,6 +32,11 @@ URL và publishable key đã đặt mặc định trong `src/lib/supabase.js` (k
 
 vercel.com/new → Import repo `E-FlashCard` → Framework **Vite** → Deploy. Không cần biến môi trường. `vercel.json` đã cấu hình để các đường dẫn SPA không bị 404.
 
+## CI/CD
+
+- **CI**: GitHub Actions (`.github/workflows/ci.yml`) chạy `npm run check` và `npm run build` với mỗi pull request và mỗi lần push lên `main`.
+- **CD**: Vercel tự deploy: push lên `main` ra bản chính thức, nhánh khác ra bản xem thử. `check` hoặc `build` lỗi thì Vercel không deploy, web giữ bản cũ.
+
 ## Ảnh chibi
 
 - `public/chibi/*.webp`: 8 ảnh cắt từ bộ ảnh mẫu (lá, chân, mặt, mắt).
