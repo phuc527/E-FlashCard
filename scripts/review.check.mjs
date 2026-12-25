@@ -25,6 +25,9 @@ const mem = {
     this.v = v;
   },
 };
-recordReview('x', true, mem);
-assert.equal(loadReview(mem).x.box, 1);
+recordReview('tu-va-hinh/trung-diep', true, mem);
+assert.equal(loadReview(mem)['tu-va-hinh/trung-diep'].box, 1);
+// Thẻ đã bị gỡ khỏi web thì không còn được tính.
+recordReview('bo-da-xoa/the', true, mem);
+assert.deepEqual(Object.keys(loadReview(mem)), ['tu-va-hinh/trung-diep']);
 console.log('review.check ok');

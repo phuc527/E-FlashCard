@@ -5,7 +5,7 @@ import { findCard, shuffle } from '../data/decks.js';
 import { dueKeys, INTERVAL_DAYS, loadReview, recordReview } from '../lib/review.js';
 
 export default function Review() {
-  const [queue] = useState(() => shuffle(dueKeys(loadReview()).filter(findCard)));
+  const [queue] = useState(() => shuffle(dueKeys(loadReview())));
   const [i, setI] = useState(0);
   const state = loadReview();
   const total = Object.keys(state).length;

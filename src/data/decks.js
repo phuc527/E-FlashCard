@@ -1,12 +1,11 @@
 // Nội dung 3 bộ thẻ do giáo viên thiết kế (3.2.1 – 3.2.3), theo quy trình Bảng 3.1.
-// Hai bộ thẻ bổ sung: “Tìm từ đồng nghĩa” (synonymDeck.js), “Luyện từ đa nghĩa” (polysemyDeck.js).
+// Phần bổ sung, không có trong Chương 3: bộ “Tìm từ đồng nghĩa” (synonymDeck.js), thẻ “chín” và “ngọt” ở bộ “Từ đa nghĩa”.
 // Nguyên tắc 3.1.1: mỗi thẻ một đơn vị kiến thức, từ đặt trong ngữ cảnh, hình làm rõ nghĩa.
 // Nghĩa của từ được viết lại cho vừa sức học sinh lớp 5 – cần đối chiếu Từ điển tiếng Việt trước khi dạy.
 //
 // Thẻ: { id, img (tên ảnh hoặc [ảnh1, ảnh2]), word?, prompt, sentence?, options, answer (chỉ số),
 //        meaning, example?, senses? [{img, tag, text}], task }
 
-import { POLYSEMY_DECK } from './polysemyDeck.js';
 import { SYNONYM_DECK } from './synonymDeck.js';
 
 export const DECKS = [
@@ -25,7 +24,7 @@ export const DECKS = [
         id: 'trung-diep',
         img: 'nui',
         prompt: 'Từ nào phù hợp với cảnh này?',
-        options: ['trùng điệp', 'bằng phẳng'],
+        options: ['trùng điệp', 'bằng phẳng', 'chật chội'],
         answer: 0,
         meaning: 'Trùng điệp: nối tiếp nhau hết lớp này đến lớp khác.',
         example: 'Núi rừng trùng điệp hiện ra trong sương sớm.',
@@ -45,8 +44,8 @@ export const DECKS = [
         id: 'hung-vi',
         img: 'thac',
         prompt: 'Từ nào tả đúng vẻ đẹp của thác nước này?',
-        options: ['xinh xắn', 'hùng vĩ'],
-        answer: 1,
+        options: ['xinh xắn', 'nhỏ bé', 'hùng vĩ'],
+        answer: 2,
         meaning: 'Hùng vĩ: to lớn, mạnh mẽ, làm người ngắm phải choáng ngợp.',
         example: 'Thác nước đổ ầm ầm từ vách núi, trông thật hùng vĩ.',
         task: 'Kể tên một cảnh hùng vĩ của đất nước mà em biết.',
@@ -55,8 +54,8 @@ export const DECKS = [
         id: 'roc-rach',
         img: 'suoi',
         prompt: 'Từ nào gợi tả tiếng nước suối chảy nhẹ qua khe đá?',
-        options: ['róc rách', 'ầm ầm'],
-        answer: 0,
+        options: ['ầm ầm', 'róc rách', 'lộp độp'],
+        answer: 1,
         meaning: 'Róc rách: tiếng nước chảy nhẹ, đều và liên tiếp qua chỗ hẹp.',
         example: 'Dòng suối róc rách chảy quanh chân đồi.',
         task: 'Tìm một từ gợi tả tiếng nước chảy mạnh và đặt câu với từ đó.',
@@ -65,8 +64,8 @@ export const DECKS = [
         id: 'lap-lanh',
         img: 'bien',
         prompt: 'Mặt biển dưới nắng sớm trông như thế nào?',
-        options: ['tối om', 'lấp lánh'],
-        answer: 1,
+        options: ['tối om', 'đục ngầu', 'lấp lánh'],
+        answer: 2,
         meaning: 'Lấp lánh: có ánh sáng loé lên rồi tắt, liên tiếp nhau.',
         example: 'Mặt biển lấp lánh như dát bạc.',
         task: 'Đặt câu có từ “lấp lánh” tả những vì sao.',
@@ -75,7 +74,7 @@ export const DECKS = [
         id: 'um-tum',
         img: 'rung',
         prompt: 'Cây cối trong khu rừng này mọc như thế nào?',
-        options: ['thưa thớt', 'um tùm'],
+        options: ['thưa thớt', 'um tùm', 'trơ trụi'],
         answer: 1,
         meaning: 'Um tùm: cành lá rậm rạp, chen chúc nhau, che kín cả một vùng.',
         example: 'Hai bên bờ suối, cây cối mọc um tùm.',
@@ -85,7 +84,7 @@ export const DECKS = [
         id: 'xanh-ngat',
         img: 'bau-troi',
         prompt: 'Từ nào tả màu của bầu trời mùa thu này?',
-        options: ['xanh ngắt', 'xanh xao'],
+        options: ['xanh ngắt', 'xanh xao', 'xám xịt'],
         answer: 0,
         meaning: 'Xanh ngắt: xanh một màu đậm trên khắp một vùng rộng.',
         example: 'Mùa thu, bầu trời xanh ngắt, cao vời vợi.',
@@ -95,8 +94,8 @@ export const DECKS = [
         id: 'ruc-ro',
         img: 'vuon-hoa',
         prompt: 'Từ nào tả đúng màu sắc của vườn hoa?',
-        options: ['rực rỡ', 'nhạt nhoà'],
-        answer: 0,
+        options: ['nhạt nhoà', 'rực rỡ', 'u ám'],
+        answer: 1,
         meaning: 'Rực rỡ: có màu sắc tươi sáng, nổi bật, đẹp mắt.',
         example: 'Vườn hoa rực rỡ trong nắng xuân.',
         task: 'Viết 2 câu tả vườn hoa nhà em, có dùng từ “rực rỡ”.',
@@ -105,8 +104,8 @@ export const DECKS = [
         id: 'cuon-cuon',
         img: 'song',
         prompt: 'Nước sông mùa lũ chảy như thế nào?',
-        options: ['lững lờ', 'cuồn cuộn'],
-        answer: 1,
+        options: ['lững lờ', 'êm đềm', 'cuồn cuộn'],
+        answer: 2,
         meaning: 'Cuồn cuộn: chuyển động mạnh, lớp này nối tiếp lớp khác như cuộn lên.',
         example: 'Mùa lũ, nước sông cuồn cuộn đổ về xuôi.',
         task: '“Lững lờ” và “cuồn cuộn” khác nhau thế nào?',
@@ -115,7 +114,7 @@ export const DECKS = [
         id: 'tham-tham',
         img: 'hang',
         prompt: 'Lòng hang này sâu như thế nào?',
-        options: ['thăm thẳm', 'nông choèn'],
+        options: ['thăm thẳm', 'nông choèn', 'bằng phẳng'],
         answer: 0,
         meaning: 'Thăm thẳm: sâu hoặc xa đến mức như không thấy đáy, không thấy cuối.',
         example: 'Lòng hang Sơn Đoòng sâu thăm thẳm, đẹp đến kì lạ.',
@@ -149,8 +148,8 @@ export const DECKS = [
         img: 'co',
         prompt: 'Chọn từ thích hợp:',
         sentence: 'Các chiến sĩ đã ___ để bảo vệ Tổ quốc.',
-        options: ['hi sinh', 'chết'],
-        answer: 0,
+        options: ['chết', 'hi sinh', 'mất'],
+        answer: 1,
         meaning: 'Hi sinh: thể hiện thái độ kính trọng đối với người chết vì nghĩa lớn.',
         task: 'Đặt một câu có từ “hi sinh” nói về các chú bộ đội.',
       },
@@ -250,7 +249,7 @@ export const DECKS = [
   {
     slug: 'mot-tu-nhieu-nghia',
     section: '3.2.3',
-    title: 'Một từ, nhiều nghĩa',
+    title: 'Từ đa nghĩa',
     color: 'pink',
     cover: 'la-cay',
     goal: 'Phân biệt nghĩa gốc, nghĩa chuyển và đặt câu với các nghĩa khác nhau của từ.',
@@ -263,7 +262,7 @@ export const DECKS = [
         word: 'mắt',
         img: ['doi-mat', 'qua-na'],
         prompt: 'Từ “mắt” trong câu nào dùng nghĩa gốc?',
-        options: ['Đôi mắt bé tròn xoe.', 'Quả na đã mở mắt.'],
+        options: ['Đôi mắt bé tròn xoe.', 'Quả na đã mở mắt.', 'Mắt lưới này đan rất đều.'],
         answer: 0,
         senses: [
           { img: 'doi-mat', tag: 'Nghĩa gốc', text: 'bộ phận dùng để nhìn.' },
@@ -277,7 +276,11 @@ export const DECKS = [
         word: 'chân',
         img: 'chan-nui',
         prompt: 'Từ “chân” trong “chân núi” có nghĩa là gì?',
-        options: ['Bộ phận để đi, đứng của người.', 'Phần dưới cùng của núi, tiếp giáp với mặt đất.'],
+        options: [
+          'Bộ phận để đi, đứng của người.',
+          'Phần dưới cùng của núi, tiếp giáp với mặt đất.',
+          'Phần cao nhất của núi.',
+        ],
         answer: 1,
         senses: [
           { img: 'ban-chan', tag: 'Nghĩa gốc', text: 'bộ phận dưới cùng của cơ thể, dùng để đi, đứng.' },
@@ -291,8 +294,8 @@ export const DECKS = [
         word: 'chân',
         img: ['ban-chan', 'chan-ban'],
         prompt: 'Từ “chân” trong câu nào dùng nghĩa chuyển?',
-        options: ['Bàn chân em bé nhỏ xinh.', 'Chiếc bàn học có bốn chân vững chãi.'],
-        answer: 1,
+        options: ['Bàn chân em bé nhỏ xinh.', 'Bé đau chân vì đi bộ nhiều.', 'Chiếc bàn học có bốn chân vững chãi.'],
+        answer: 2,
         senses: [
           { img: 'ban-chan', tag: 'Nghĩa gốc', text: 'bộ phận dưới cùng của cơ thể, dùng để đi, đứng.' },
           { img: 'chan-ban', tag: 'Nghĩa chuyển', text: 'bộ phận dưới cùng của đồ vật, dùng để đỡ đồ vật.' },
@@ -305,7 +308,11 @@ export const DECKS = [
         word: 'lá',
         img: ['la-cay', 'la-thu'],
         prompt: 'Từ “lá” trong câu nào dùng nghĩa gốc?',
-        options: ['Em viết một lá thư gửi ông bà.', 'Chiếc lá bàng đỏ rực rơi xuống sân.'],
+        options: [
+          'Em viết một lá thư gửi ông bà.',
+          'Chiếc lá bàng đỏ rực rơi xuống sân.',
+          'Lá cờ tung bay trên cột cờ.',
+        ],
         answer: 1,
         senses: [
           { img: 'la-cay', tag: 'Nghĩa gốc', text: 'bộ phận của cây, thường mỏng, dẹt, màu xanh, mọc ở cành.' },
@@ -319,8 +326,8 @@ export const DECKS = [
         word: 'mặt',
         img: ['khuon-mat', 'mat-trang'],
         prompt: 'Từ “mặt” trong câu nào dùng nghĩa chuyển?',
-        options: ['Khuôn mặt bé tròn, hồng hào.', 'Mặt trăng tròn vành vạnh.'],
-        answer: 1,
+        options: ['Mặt trăng tròn vành vạnh.', 'Khuôn mặt bé tròn, hồng hào.', 'Em rửa mặt mỗi buổi sáng.'],
+        answer: 0,
         senses: [
           { img: 'khuon-mat', tag: 'Nghĩa gốc', text: 'phần phía trước của đầu người, có mắt, mũi, miệng.' },
           {
@@ -337,8 +344,8 @@ export const DECKS = [
         word: 'mắt',
         img: ['doi-mat', 'mat-kinh'],
         prompt: 'Từ “mắt” trong câu nào dùng nghĩa chuyển?',
-        options: ['Ông lau sạch mắt kính rồi đọc báo.', 'Đôi mắt em bé đen láy.'],
-        answer: 0,
+        options: ['Đôi mắt em bé đen láy.', 'Ông lau sạch mắt kính rồi đọc báo.', 'Em nhắm mắt lại để ngủ.'],
+        answer: 1,
         senses: [
           { img: 'doi-mat', tag: 'Nghĩa gốc', text: 'bộ phận dùng để nhìn.' },
           { img: 'mat-kinh', tag: 'Nghĩa chuyển', text: 'miếng kính tròn, trong, có hình giống con mắt.' },
@@ -351,8 +358,8 @@ export const DECKS = [
         word: 'đầu',
         img: ['khuon-mat', 'cong-lang'],
         prompt: 'Từ “đầu” trong câu nào dùng nghĩa gốc?',
-        options: ['Bé đội mũ lên đầu.', 'Nhà em ở đầu làng.'],
-        answer: 0,
+        options: ['Nhà em ở đầu làng.', 'Đầu cầu có trồng một cây phượng.', 'Bé đội mũ lên đầu.'],
+        answer: 2,
         senses: [
           { img: 'khuon-mat', tag: 'Nghĩa gốc', text: 'phần trên cùng của cơ thể người, có tóc, mắt, mũi, miệng.' },
           {
@@ -369,7 +376,7 @@ export const DECKS = [
         word: 'mũi',
         img: ['khuon-mat', 'thuyen'],
         prompt: 'Từ “mũi” trong câu nào dùng nghĩa gốc?',
-        options: ['Mũi thuyền rẽ sóng lướt nhanh.', 'Em bé có chiếc mũi nhỏ xinh.'],
+        options: ['Mũi thuyền rẽ sóng lướt nhanh.', 'Em bé có chiếc mũi nhỏ xinh.', 'Mũi kim này rất nhọn.'],
         answer: 1,
         senses: [
           { img: 'khuon-mat', tag: 'Nghĩa gốc', text: 'bộ phận nhô lên giữa mặt, dùng để thở và ngửi.' },
@@ -387,8 +394,8 @@ export const DECKS = [
         word: 'miệng',
         img: ['khuon-mat', 'bat'],
         prompt: 'Từ “miệng” trong câu nào dùng nghĩa chuyển?',
-        options: ['Bé há miệng thật to.', 'Miệng bát bị sứt một chút.'],
-        answer: 1,
+        options: ['Miệng bát bị sứt một chút.', 'Bé há miệng thật to.', 'Em súc miệng sau khi ăn.'],
+        answer: 0,
         senses: [
           { img: 'khuon-mat', tag: 'Nghĩa gốc', text: 'bộ phận trên mặt, dùng để ăn và nói.' },
           { img: 'bat', tag: 'Nghĩa chuyển', text: 'phần trên cùng, chỗ mở ra của đồ vật: miệng bát, miệng giếng.' },
@@ -401,7 +408,7 @@ export const DECKS = [
         word: 'lưng',
         img: 'ghe',
         prompt: 'Từ “lưng” trong câu nào dùng nghĩa chuyển?',
-        options: ['Bà mỏi lưng sau buổi làm vườn.', 'Chiếc ghế có lưng tựa cao.'],
+        options: ['Bà mỏi lưng sau buổi làm vườn.', 'Chiếc ghế có lưng tựa cao.', 'Mẹ xoa lưng cho bé ngủ.'],
         answer: 1,
         senses: [
           { img: 'cong', tag: 'Nghĩa gốc', text: 'phần phía sau của cơ thể, từ vai đến hông.' },
@@ -410,9 +417,40 @@ export const DECKS = [
         example: 'Bé tựa vào lưng ghế nghe bà kể chuyện.',
         task: 'Đặt hai câu: một câu “lưng” nghĩa gốc, một câu nghĩa chuyển.',
       },
+      {
+        id: 'chin',
+        word: 'chín',
+        img: ['lua-chin', 'ban-hoc'],
+        prompt: 'Từ “chín” trong câu nào dùng nghĩa gốc?',
+        options: [
+          'Em nghĩ cho chín rồi mới trả lời.',
+          'Tài năng của chú hoạ sĩ đang độ chín.',
+          'Lúa ngoài đồng đã chín vàng.',
+        ],
+        answer: 2,
+        senses: [
+          { img: 'lua-chin', tag: 'Nghĩa gốc', text: '(quả, hạt) đã già, đến lúc thu hoạch hoặc ăn được.' },
+          { img: 'ban-hoc', tag: 'Nghĩa chuyển', text: '(suy nghĩ) đã kĩ càng, đầy đủ.' },
+        ],
+        example: 'Bố khuyên em nghĩ cho chín trước khi quyết định.',
+        task: 'Đặt một câu có từ “chín” dùng nghĩa gốc.',
+      },
+      {
+        id: 'ngot',
+        word: 'ngọt',
+        img: ['qua-na', 'be'],
+        prompt: 'Từ “ngọt” trong câu nào dùng nghĩa chuyển?',
+        options: ['Quả na này ngọt quá!', 'Mẹ nói ngọt để bé nín khóc.', 'Nước mía vừa mát vừa ngọt.'],
+        answer: 1,
+        senses: [
+          { img: 'qua-na', tag: 'Nghĩa gốc', text: 'có vị như vị của đường, mật.' },
+          { img: 'be', tag: 'Nghĩa chuyển', text: '(lời nói, âm thanh) nhẹ nhàng, dễ nghe.' },
+        ],
+        example: 'Cô giáo có giọng nói rất ngọt.',
+        task: 'Đặt hai câu: một câu “ngọt” nghĩa gốc, một câu nghĩa chuyển.',
+      },
     ],
   },
-  POLYSEMY_DECK,
 ];
 
 // 3.2.4 – thẻ không có sẵn nội dung: học sinh tự tạo (trang Từ điển của em).
