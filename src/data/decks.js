@@ -88,7 +88,7 @@ export const DECKS = [
         answer: 0,
         meaning: 'Xanh ngắt: xanh một màu đậm trên khắp một vùng rộng.',
         example: 'Mùa thu, bầu trời xanh ngắt, cao vời vợi.',
-        task: 'Vì sao không dùng “xanh xao” để tả bầu trời?',
+        task: 'Đặt một câu có từ “xanh ngắt” tả bầu trời hoặc cánh đồng.',
       },
       {
         id: 'ruc-ro',
@@ -151,7 +151,7 @@ export const DECKS = [
         options: ['hi sinh', 'chết'],
         answer: 0,
         meaning: 'Hi sinh: thể hiện thái độ kính trọng đối với người chết vì nghĩa lớn.',
-        task: 'Giải thích vì sao không chọn từ còn lại.',
+        task: 'Đặt một câu có từ “hi sinh” nói về các chú bộ đội.',
       },
       {
         id: 'vac',
@@ -211,7 +211,7 @@ export const DECKS = [
         options: ['vàng hoe', 'vàng xuộm', 'vàng lịm'],
         answer: 1,
         meaning: 'Vàng xuộm: vàng đậm và đều khắp, như lúa đã chín kĩ.',
-        task: 'Vì sao tác giả không dùng “vàng hoe” cho lúa chín?',
+        task: 'Đặt một câu có từ “vàng xuộm” tả cánh đồng lúa chín.',
       },
       {
         id: 'vang-hoe',
@@ -343,7 +343,7 @@ export const DECKS = [
           { img: 'mat-kinh', tag: 'Nghĩa chuyển', text: 'miếng kính tròn, trong, có hình giống con mắt.' },
         ],
         example: 'Mắt kính của ông bị mờ vì hơi nước.',
-        task: 'Giải thích vì sao người ta gọi là “mắt kính”.',
+        task: 'Đặt một câu có từ “mắt kính”.',
       },
       {
         id: 'dau',
