@@ -5,7 +5,7 @@ Website e-flashcard minh hoạ **Chương 3** của luận văn _“Thiết kế
 | Trang                        | Mục Chương 3                                                                                                               |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | `/bo-the/tu-va-hinh`         | 3.2.1 Bộ thẻ “Từ và hình” (Bài 9 – Từ đồng nghĩa)                                                                          |
-| `/bo-the/chon-tu-dat-nhat`   | 3.2.2 Bộ thẻ “Chọn từ đắt nhất” (Bài 11)                                                                                   |
+| `/bo-the/chon-tu-dat-nhat`   | 3.2.2 Bộ thẻ “Chọn từ phù hợp nhất” (Bài 11)                                                                               |
 | `/bo-the/mot-tu-nhieu-nghia` | 3.2.3 Bộ thẻ “Một từ, nhiều nghĩa” (Bài 13, 15)                                                                            |
 | `/tu-dien-cua-em`            | 3.2.4 Bộ thẻ “Từ điển của em” – học sinh tự tạo thẻ, thẻ hiện ngay trong Tủ thẻ của lớp                                    |
 | Mỗi thẻ                      | 3.3 Chọn đáp án → lật thẻ → giải thích → vận dụng → ôn lại; nút **Trình chiếu** cho lớp ít thiết bị; thứ tự thẻ ngẫu nhiên |

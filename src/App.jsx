@@ -9,7 +9,7 @@ import { ChibiImage, Decor } from './components/Art.jsx';
 const NAV = [
   ['/', 'Trang chủ'],
   ['/bo-the/tu-va-hinh', 'Từ và hình'],
-  ['/bo-the/chon-tu-dat-nhat', 'Chọn từ đắt nhất'],
+  ['/bo-the/chon-tu-dat-nhat', 'Chọn từ phù hợp nhất'],
   ['/bo-the/mot-tu-nhieu-nghia', 'Một từ, nhiều nghĩa'],
   ['/tu-dien-cua-em', 'Từ điển của em'],
   ['/on-tap', 'Ôn tập'],

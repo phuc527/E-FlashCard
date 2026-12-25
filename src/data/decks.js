@@ -132,7 +132,7 @@ export const DECKS = [
   {
     slug: 'chon-tu-dat-nhat',
     section: '3.2.2',
-    title: 'Chọn từ đắt nhất',
+    title: 'Chọn từ phù hợp nhất',
     color: 'orange',
     cover: 'khieng',
     goal: 'Phân biệt sắc thái của các từ đồng nghĩa và chọn từ phù hợp với ngữ cảnh.',

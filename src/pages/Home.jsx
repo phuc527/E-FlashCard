@@ -88,10 +88,6 @@ export default function Home() {
           </section>
         ))}
       </div>
-      <p className="note">
-        Lớp ít thiết bị? Giáo viên bấm <b>Trình chiếu</b> trong mỗi bộ thẻ để chiếu cho cả lớp; học sinh trả lời bằng
-        bảng con hoặc thẻ in.
-      </p>
     </>
   );
 }
