@@ -12,6 +12,7 @@ const NAV = [
   ['/bo-the/chon-tu-dat-nhat', 'Chọn từ phù hợp nhất'],
   ['/bo-the/tim-tu-dong-nghia', 'Tìm từ đồng nghĩa'],
   ['/bo-the/mot-tu-nhieu-nghia', 'Một từ, nhiều nghĩa'],
+  ['/bo-the/luyen-tu-da-nghia', 'Luyện từ đa nghĩa'],
   ['/tu-dien-cua-em', 'Từ điển của em'],
   ['/on-tap', 'Ôn tập'],
 ];

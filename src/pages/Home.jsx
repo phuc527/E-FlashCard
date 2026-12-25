@@ -39,7 +39,7 @@ export default function Home() {
           <p className="eyebrow">Môn Tiếng Việt lớp 5 · Luyện từ và câu</p>
           <h1 className="hand">Cùng học từ ngữ tiếng Việt với thẻ chibi!</h1>
           <p className="lead">
-            Năm bộ e-flashcard giúp em hiểu nghĩa, hệ thống hoá và sử dụng từ: từ đồng nghĩa, từ đa nghĩa và cách dùng
+            Sáu bộ e-flashcard giúp em hiểu nghĩa, hệ thống hoá và sử dụng từ: từ đồng nghĩa, từ đa nghĩa và cách dùng
             từ điển.
           </p>
           <div className="row">

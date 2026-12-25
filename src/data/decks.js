@@ -1,11 +1,12 @@
 // Nội dung 3 bộ thẻ do giáo viên thiết kế (3.2.1 – 3.2.3), theo quy trình Bảng 3.1.
-// Bộ thẻ bổ sung “Tìm từ đồng nghĩa” nằm ở synonymDeck.js.
+// Hai bộ thẻ bổ sung: “Tìm từ đồng nghĩa” (synonymDeck.js), “Luyện từ đa nghĩa” (polysemyDeck.js).
 // Nguyên tắc 3.1.1: mỗi thẻ một đơn vị kiến thức, từ đặt trong ngữ cảnh, hình làm rõ nghĩa.
 // Nghĩa của từ được viết lại cho vừa sức học sinh lớp 5 – cần đối chiếu Từ điển tiếng Việt trước khi dạy.
 //
 // Thẻ: { id, img (tên ảnh hoặc [ảnh1, ảnh2]), word?, prompt, sentence?, options, answer (chỉ số),
 //        meaning, example?, senses? [{img, tag, text}], task }
 
+import { POLYSEMY_DECK } from './polysemyDeck.js';
 import { SYNONYM_DECK } from './synonymDeck.js';
 
 export const DECKS = [
@@ -411,6 +412,7 @@ export const DECKS = [
       },
     ],
   },
+  POLYSEMY_DECK,
 ];
 
 // 3.2.4 – thẻ không có sẵn nội dung: học sinh tự tạo (trang Từ điển của em).
