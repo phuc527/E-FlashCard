@@ -11,6 +11,8 @@
   --orange-bg: #ffe4c4;
   --pink: #c93c72;
   --pink-bg: #ffdbe8;
+  --yellow: #8a6200;
+  --yellow-bg: #fff0b0;
   --blue: #3b82c4;
   --blue-bg: #d9ebff;
   --accent: var(--orange);
@@ -68,6 +70,10 @@ select {
 .c-pink {
   --accent: var(--pink);
   --accent-bg: var(--pink-bg);
+}
+.c-yellow {
+  --accent: var(--yellow);
+  --accent-bg: var(--yellow-bg);
 }
 .c-blue {
   --accent: var(--blue);
@@ -442,7 +448,7 @@ img.art {
 }
 .deck-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 1rem;
 }
 .deck-card {
@@ -995,6 +1001,16 @@ thead th {
   background: #faf1e6;
 }
 
+/* Menu 7 mục không vừa cạnh logo: cho xuống hàng riêng. */
+@media (max-width: 1160px) {
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+  }
+  .topbar nav {
+    flex-basis: 100%;
+  }
+}
 @media (max-width: 820px) {
   .hero,
   .dict-layout {
@@ -1019,9 +1035,6 @@ thead th {
   }
   .topbar {
     gap: 0.4rem;
-  }
-  .topbar nav {
-    flex-basis: 100%;
   }
   .flip .face {
     padding: 1rem;

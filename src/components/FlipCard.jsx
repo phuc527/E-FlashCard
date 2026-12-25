@@ -15,10 +15,11 @@ function Sentence({ text, filled }) {
 export default function FlipCard({ card, onDone, presenting = false }) {
   const [picked, setPicked] = useState(null);
   const [flipped, setFlipped] = useState(false);
-  const [why, setWhy] = useState('');
   const [use, setUse] = useState('');
   const imgs = [].concat(card.img || []);
   const correct = picked === card.answer;
+  // Thẻ điền từ không có ví dụ riêng: câu đã điền đúng chính là ví dụ.
+  const example = card.example || card.sentence?.replace('___', card.options[card.answer]);
 
   useEffect(() => {
     if (!presenting) return undefined;
@@ -70,8 +71,8 @@ export default function FlipCard({ card, onDone, presenting = false }) {
             {picked === null
               ? 'Em hãy suy nghĩ và chọn một đáp án.'
               : correct
-                ? '🎉 Đúng rồi! Lật thẻ để kiểm tra lí do nhé.'
-                : '🤔 Chưa đúng. Lật thẻ để xem vì sao.'}
+                ? '🎉 Đúng rồi! Lật thẻ để xem nghĩa của từ nhé.'
+                : '🤔 Chưa đúng. Lật thẻ để xem đáp án và nghĩa của từ nhé.'}
           </p>
           <button
             type="button"
@@ -102,14 +103,9 @@ export default function FlipCard({ card, onDone, presenting = false }) {
             <p className="meaning">{card.meaning}</p>
           )}
           {card.senses && card.meaning && <p className="meaning">{card.meaning}</p>}
-          {card.synonyms && (
-            <p>
-              <b>Từ đồng nghĩa:</b> {card.synonyms}
-            </p>
-          )}
-          {card.example && (
+          {example && (
             <p className="example">
-              <b>Ví dụ:</b> {card.example}
+              <b>Ví dụ:</b> {example}
             </p>
           )}
 
@@ -118,20 +114,12 @@ export default function FlipCard({ card, onDone, presenting = false }) {
               <b>Nhiệm vụ:</b> {card.task}
             </p>
           ) : (
-            <>
-              <label className="field">
-                <span>
-                  <b>Giải thích:</b> Vì sao em chọn như vậy? (nói với bạn bên cạnh hoặc viết vào đây)
-                </span>
-                <textarea rows="2" value={why} onChange={(e) => setWhy(e.target.value)} />
-              </label>
-              <label className="field">
-                <span>
-                  <b>Vận dụng:</b> {card.task}
-                </span>
-                <textarea rows="2" value={use} onChange={(e) => setUse(e.target.value)} placeholder="Câu của em…" />
-              </label>
-            </>
+            <label className="field">
+              <span>
+                <b>Vận dụng:</b> {card.task}
+              </span>
+              <textarea rows="2" value={use} onChange={(e) => setUse(e.target.value)} placeholder="Câu của em…" />
+            </label>
           )}
 
           <div className="row">

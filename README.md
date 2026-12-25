@@ -2,14 +2,15 @@
 
 Website e-flashcard minh hoạ **Chương 3** của luận văn _“Thiết kế và sử dụng e-flashcard trong dạy học mở rộng vốn từ cho học sinh lớp 5 theo định hướng phát triển năng lực ngôn ngữ”_ (Tiếng Việt 5 – Kết nối tri thức với cuộc sống). React + Vite + Supabase, không cần đăng nhập.
 
-| Trang                        | Mục Chương 3                                                                                                               |
-| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| `/bo-the/tu-va-hinh`         | 3.2.1 Bộ thẻ “Từ và hình” (Bài 9 – Từ đồng nghĩa)                                                                          |
-| `/bo-the/chon-tu-dat-nhat`   | 3.2.2 Bộ thẻ “Chọn từ phù hợp nhất” (Bài 11)                                                                               |
-| `/bo-the/mot-tu-nhieu-nghia` | 3.2.3 Bộ thẻ “Một từ, nhiều nghĩa” (Bài 13, 15)                                                                            |
-| `/tu-dien-cua-em`            | 3.2.4 Bộ thẻ “Từ điển của em” – học sinh tự tạo thẻ, thẻ hiện ngay trong Tủ thẻ của lớp                                    |
-| Mỗi thẻ                      | 3.3 Chọn đáp án → lật thẻ → giải thích → vận dụng → ôn lại; nút **Trình chiếu** cho lớp ít thiết bị; thứ tự thẻ ngẫu nhiên |
-| `/on-tap`                    | 3.3 Ôn tập ngắt quãng (hộp Leitner, lưu trên máy)                                                                          |
+| Trang                        | Mục Chương 3                                                                                                                 |
+| ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `/bo-the/tu-va-hinh`         | 3.2.1 Bộ thẻ “Từ và hình” (Bài 9 – Từ đồng nghĩa)                                                                            |
+| `/bo-the/chon-tu-dat-nhat`   | 3.2.2 Bộ thẻ “Chọn từ phù hợp nhất” (Bài 11)                                                                                 |
+| `/bo-the/mot-tu-nhieu-nghia` | 3.2.3 Bộ thẻ “Một từ, nhiều nghĩa” (Bài 13, 15)                                                                              |
+| `/bo-the/tim-tu-dong-nghia`  | Bộ thẻ bổ sung “Tìm từ đồng nghĩa” (luyện thêm cho Bài 9, 11), nội dung ở `src/data/synonymDeck.js`                          |
+| `/tu-dien-cua-em`            | 3.2.4 Bộ thẻ “Từ điển của em” – học sinh tự tạo thẻ, thẻ hiện ngay trong Tủ thẻ của lớp                                      |
+| Mỗi thẻ                      | 3.3 Chọn đáp án → lật thẻ (nghĩa, ví dụ) → vận dụng → ôn lại; nút **Trình chiếu** cho lớp ít thiết bị; thứ tự thẻ ngẫu nhiên |
+| `/on-tap`                    | 3.3 Ôn tập ngắt quãng (hộp Leitner, lưu trên máy)                                                                            |
 
 ## Chạy trên máy
 
@@ -44,4 +45,4 @@ vercel.com/new → Import repo `E-FlashCard` → Framework **Vite** → Deploy. 
 
 ## Nội dung thẻ
 
-Sửa trong `src/data/decks.js`. Nghĩa của từ đã được diễn đạt cho vừa sức học sinh lớp 5 – **cần đối chiếu Từ điển tiếng Việt** trước khi dạy (nguyên tắc 3.1.1).
+Sửa trong `src/data/decks.js` (bộ “Tìm từ đồng nghĩa”: `src/data/synonymDeck.js`). Nghĩa của từ đã được diễn đạt cho vừa sức học sinh lớp 5 – **cần đối chiếu Từ điển tiếng Việt** trước khi dạy (nguyên tắc 3.1.1).

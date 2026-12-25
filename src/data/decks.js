@@ -1,9 +1,12 @@
 // Nội dung 3 bộ thẻ do giáo viên thiết kế (3.2.1 – 3.2.3), theo quy trình Bảng 3.1.
+// Bộ thẻ bổ sung “Tìm từ đồng nghĩa” nằm ở synonymDeck.js.
 // Nguyên tắc 3.1.1: mỗi thẻ một đơn vị kiến thức, từ đặt trong ngữ cảnh, hình làm rõ nghĩa.
 // Nghĩa của từ được viết lại cho vừa sức học sinh lớp 5 – cần đối chiếu Từ điển tiếng Việt trước khi dạy.
 //
 // Thẻ: { id, img (tên ảnh hoặc [ảnh1, ảnh2]), word?, prompt, sentence?, options, answer (chỉ số),
-//        meaning, synonyms?, example?, senses? [{img, tag, text}], task }
+//        meaning, example?, senses? [{img, tag, text}], task }
+
+import { SYNONYM_DECK } from './synonymDeck.js';
 
 export const DECKS = [
   {
@@ -24,7 +27,6 @@ export const DECKS = [
         options: ['trùng điệp', 'bằng phẳng'],
         answer: 0,
         meaning: 'Trùng điệp: nối tiếp nhau hết lớp này đến lớp khác.',
-        synonyms: 'chập chùng, điệp điệp',
         example: 'Núi rừng trùng điệp hiện ra trong sương sớm.',
         task: 'Đặt một câu có từ “trùng điệp” tả núi hoặc sóng biển.',
       },
@@ -35,7 +37,6 @@ export const DECKS = [
         options: ['chật hẹp', 'bát ngát', 'nhỏ xíu'],
         answer: 1,
         meaning: 'Bát ngát: rộng lớn đến mức tầm mắt không nhìn hết.',
-        synonyms: 'mênh mông, bao la',
         example: 'Cánh đồng lúa bát ngát trải dài đến chân trời.',
         task: 'Thay “bát ngát” bằng một từ đồng nghĩa trong câu ví dụ. Câu có còn hay không?',
       },
@@ -46,7 +47,6 @@ export const DECKS = [
         options: ['xinh xắn', 'hùng vĩ'],
         answer: 1,
         meaning: 'Hùng vĩ: to lớn, mạnh mẽ, làm người ngắm phải choáng ngợp.',
-        synonyms: 'kì vĩ',
         example: 'Thác nước đổ ầm ầm từ vách núi, trông thật hùng vĩ.',
         task: 'Kể tên một cảnh hùng vĩ của đất nước mà em biết.',
       },
@@ -57,7 +57,6 @@ export const DECKS = [
         options: ['róc rách', 'ầm ầm'],
         answer: 0,
         meaning: 'Róc rách: tiếng nước chảy nhẹ, đều và liên tiếp qua chỗ hẹp.',
-        synonyms: 'rì rầm',
         example: 'Dòng suối róc rách chảy quanh chân đồi.',
         task: 'Tìm một từ gợi tả tiếng nước chảy mạnh và đặt câu với từ đó.',
       },
@@ -68,7 +67,6 @@ export const DECKS = [
         options: ['tối om', 'lấp lánh'],
         answer: 1,
         meaning: 'Lấp lánh: có ánh sáng loé lên rồi tắt, liên tiếp nhau.',
-        synonyms: 'lóng lánh',
         example: 'Mặt biển lấp lánh như dát bạc.',
         task: 'Đặt câu có từ “lấp lánh” tả những vì sao.',
       },
@@ -79,7 +77,6 @@ export const DECKS = [
         options: ['thưa thớt', 'um tùm'],
         answer: 1,
         meaning: 'Um tùm: cành lá rậm rạp, chen chúc nhau, che kín cả một vùng.',
-        synonyms: 'rậm rạp, sum suê',
         example: 'Hai bên bờ suối, cây cối mọc um tùm.',
         task: 'Tìm từ trái nghĩa với “um tùm”.',
       },
@@ -90,7 +87,6 @@ export const DECKS = [
         options: ['xanh ngắt', 'xanh xao'],
         answer: 0,
         meaning: 'Xanh ngắt: xanh một màu đậm trên khắp một vùng rộng.',
-        synonyms: 'xanh thẳm, xanh biếc',
         example: 'Mùa thu, bầu trời xanh ngắt, cao vời vợi.',
         task: 'Vì sao không dùng “xanh xao” để tả bầu trời?',
       },
@@ -101,7 +97,6 @@ export const DECKS = [
         options: ['rực rỡ', 'nhạt nhoà'],
         answer: 0,
         meaning: 'Rực rỡ: có màu sắc tươi sáng, nổi bật, đẹp mắt.',
-        synonyms: 'tươi thắm, sặc sỡ',
         example: 'Vườn hoa rực rỡ trong nắng xuân.',
         task: 'Viết 2 câu tả vườn hoa nhà em, có dùng từ “rực rỡ”.',
       },
@@ -112,7 +107,6 @@ export const DECKS = [
         options: ['lững lờ', 'cuồn cuộn'],
         answer: 1,
         meaning: 'Cuồn cuộn: chuyển động mạnh, lớp này nối tiếp lớp khác như cuộn lên.',
-        synonyms: 'ào ạt',
         example: 'Mùa lũ, nước sông cuồn cuộn đổ về xuôi.',
         task: '“Lững lờ” và “cuồn cuộn” khác nhau thế nào?',
       },
@@ -123,7 +117,6 @@ export const DECKS = [
         options: ['thăm thẳm', 'nông choèn'],
         answer: 0,
         meaning: 'Thăm thẳm: sâu hoặc xa đến mức như không thấy đáy, không thấy cuối.',
-        synonyms: 'sâu hun hút',
         example: 'Lòng hang Sơn Đoòng sâu thăm thẳm, đẹp đến kì lạ.',
         task: 'Đặt câu có từ “thăm thẳm” tả bầu trời hoặc đại dương.',
       },
@@ -252,6 +245,7 @@ export const DECKS = [
       },
     ],
   },
+  SYNONYM_DECK,
   {
     slug: 'mot-tu-nhieu-nghia',
     section: '3.2.3',
@@ -274,6 +268,7 @@ export const DECKS = [
           { img: 'doi-mat', tag: 'Nghĩa gốc', text: 'bộ phận dùng để nhìn.' },
           { img: 'qua-na', tag: 'Nghĩa chuyển', text: 'bộ phận giống hình con mắt ở ngoài vỏ một số loại quả.' },
         ],
+        example: 'Bé tròn mắt nhìn những mắt na đang mở to.',
         task: 'Tìm thêm một trường hợp “mắt” dùng nghĩa chuyển.',
       },
       {
@@ -287,6 +282,7 @@ export const DECKS = [
           { img: 'ban-chan', tag: 'Nghĩa gốc', text: 'bộ phận dưới cùng của cơ thể, dùng để đi, đứng.' },
           { img: 'chan-nui', tag: 'Nghĩa chuyển', text: 'phần dưới cùng của núi, tiếp giáp với mặt đất.' },
         ],
+        example: 'Ngôi nhà nhỏ nằm dưới chân núi.',
         task: 'Tìm thêm hai trường hợp “chân” dùng nghĩa chuyển.',
       },
       {
@@ -300,6 +296,7 @@ export const DECKS = [
           { img: 'ban-chan', tag: 'Nghĩa gốc', text: 'bộ phận dưới cùng của cơ thể, dùng để đi, đứng.' },
           { img: 'chan-ban', tag: 'Nghĩa chuyển', text: 'bộ phận dưới cùng của đồ vật, dùng để đỡ đồ vật.' },
         ],
+        example: 'Bố sửa lại chiếc chân bàn bị lung lay.',
         task: 'Đặt câu với từ “chân” theo nghĩa chuyển (chân ghế, chân tường…).',
       },
       {
@@ -313,6 +310,7 @@ export const DECKS = [
           { img: 'la-cay', tag: 'Nghĩa gốc', text: 'bộ phận của cây, thường mỏng, dẹt, màu xanh, mọc ở cành.' },
           { img: 'la-thu', tag: 'Nghĩa chuyển', text: 'vật mỏng, dẹt giống như chiếc lá: lá thư, lá cờ.' },
         ],
+        example: 'Lá thư của bà được ép cùng một chiếc lá bàng đỏ.',
         task: 'Tìm thêm hai từ có “lá” dùng nghĩa chuyển.',
       },
       {
@@ -330,6 +328,7 @@ export const DECKS = [
             text: 'mặt trăng: vầng trăng tròn, sáng, được ví như một khuôn mặt.',
           },
         ],
+        example: 'Mặt trăng nhô lên sau rặng tre.',
         task: 'Đặt câu với “mặt bàn” hoặc “mặt hồ”.',
       },
       {
@@ -343,6 +342,7 @@ export const DECKS = [
           { img: 'doi-mat', tag: 'Nghĩa gốc', text: 'bộ phận dùng để nhìn.' },
           { img: 'mat-kinh', tag: 'Nghĩa chuyển', text: 'miếng kính tròn, trong, có hình giống con mắt.' },
         ],
+        example: 'Mắt kính của ông bị mờ vì hơi nước.',
         task: 'Giải thích vì sao người ta gọi là “mắt kính”.',
       },
       {
@@ -360,6 +360,7 @@ export const DECKS = [
             text: 'phần ở phía ngoài cùng hay trên cùng của một nơi, một vật: đầu làng, đầu sông.',
           },
         ],
+        example: 'Cây đa cổ thụ đứng ở đầu làng.',
         task: 'Đặt câu với “đầu bút” hoặc “đầu sông”.',
       },
       {
@@ -377,6 +378,7 @@ export const DECKS = [
             text: 'phần nhọn, nhô ra ở phía trước của một vật: mũi thuyền, mũi dao.',
           },
         ],
+        example: 'Mũi thuyền hướng thẳng ra khơi.',
         task: 'Tìm thêm hai trường hợp “mũi” dùng nghĩa chuyển.',
       },
       {
@@ -390,6 +392,7 @@ export const DECKS = [
           { img: 'khuon-mat', tag: 'Nghĩa gốc', text: 'bộ phận trên mặt, dùng để ăn và nói.' },
           { img: 'bat', tag: 'Nghĩa chuyển', text: 'phần trên cùng, chỗ mở ra của đồ vật: miệng bát, miệng giếng.' },
         ],
+        example: 'Miệng bát có viền hoa văn màu xanh.',
         task: 'Đặt câu với “miệng giếng” hoặc “miệng hũ”.',
       },
       {
@@ -403,6 +406,7 @@ export const DECKS = [
           { img: 'cong', tag: 'Nghĩa gốc', text: 'phần phía sau của cơ thể, từ vai đến hông.' },
           { img: 'ghe', tag: 'Nghĩa chuyển', text: 'phần phía sau của đồ vật, dùng để tựa: lưng ghế.' },
         ],
+        example: 'Bé tựa vào lưng ghế nghe bà kể chuyện.',
         task: 'Đặt hai câu: một câu “lưng” nghĩa gốc, một câu nghĩa chuyển.',
       },
     ],

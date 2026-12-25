@@ -10,6 +10,7 @@ const NAV = [
   ['/', 'Trang chủ'],
   ['/bo-the/tu-va-hinh', 'Từ và hình'],
   ['/bo-the/chon-tu-dat-nhat', 'Chọn từ phù hợp nhất'],
+  ['/bo-the/tim-tu-dong-nghia', 'Tìm từ đồng nghĩa'],
   ['/bo-the/mot-tu-nhieu-nghia', 'Một từ, nhiều nghĩa'],
   ['/tu-dien-cua-em', 'Từ điển của em'],
   ['/on-tap', 'Ôn tập'],
@@ -23,6 +24,14 @@ export default function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
+  // Màn hình hẹp phải cuộn ngang menu: đưa mục đang mở vào giữa để không bị khuất.
+  useEffect(() => {
+    const active = document.querySelector('.topbar nav .active');
+    if (!active) return;
+    const nav = active.parentElement;
+    nav.scrollLeft = active.offsetLeft - nav.offsetLeft - (nav.clientWidth - active.offsetWidth) / 2;
+  }, [pathname, presenting]);
 
   return (
     <div className={presenting ? 'app presenting' : 'app'}>
